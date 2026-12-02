@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gaurav &amp; Apoorva — Shared Diet, Supplements &amp; Shopping Planner</title>
+<title>Gaurav &amp; Apoorva — Shared Diet, Supplements &amp; Shopping Planner (v4)</title>
 <style>
   :root {
     --bg: #f6f8f7;
@@ -21,6 +21,8 @@
     --her-bg: #faedf3;
     --warn: #b45309;
     --warn-bg: #fef3c7;
+    --veg: #2e7d32;
+    --veg-bg: #e8f5e9;
     --shadow: 0 4px 18px rgba(20, 40, 30, 0.06);
     --radius: 14px;
   }
@@ -142,6 +144,7 @@
   .badge-her { background: var(--her-bg); color: var(--her); }
   .badge-shared { background: var(--primary-light); color: var(--primary-dark); }
   .badge-warn { background: var(--warn-bg); color: var(--warn); }
+  .badge-veg { background: var(--veg-bg); color: var(--veg); }
 
   .stat-row {
     display: grid;
@@ -225,6 +228,12 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 8px;
+  }
+  .day-header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
   }
   .day-header h3 { margin: 0; color: var(--primary-dark); }
   .meals-grid {
@@ -410,8 +419,8 @@
       <span class="badge badge-her">W = Her (1,200–1,300 kcal | 75–85g P)</span><br>
       <strong>HP Paneer</strong> = High-Protein Paneer (55g protein / 200g) &bull;
       <strong>1 bowl Quinoa/Brown Rice</strong> = 45g dry (~140g cooked); <strong>1/2 bowl</strong> = 25g dry &bull;
-      <strong>Oil</strong> = max 2.5 tsp/day (H) &amp; 1.5 tsp/day (W) &bull;
-      <strong>Soy Chunks Removed</strong> (for uric acid management).
+      <strong>Oil</strong> = max 2.5 tsp/day (H) &amp; 1.5 tsp/day (W).<br>
+      <strong>Custom Rules Applied:</strong> <span class="badge badge-veg">Mon: No Eggs for Her</span> <span class="badge badge-veg">Thu: Pure Veg (No Eggs for Both)</span> &bull; <strong>Paneer Sandwiches Only</strong> &bull; <strong>Spinach in Lunch &amp; Dinner Only</strong> (never in omelettes) &bull; <strong>Soy Chunks Removed</strong> (uric acid).
     </div>
 
     <div class="day-pills" id="dayPills">
@@ -553,26 +562,26 @@
 </main>
 
 <footer>
-  Shared Diet &amp; Health Planner &bull; Contains embedded hidden AI handoff data for easy future updates.
+  Shared Diet &amp; Health Planner (v4) &bull; Contains embedded hidden AI handoff data for easy future updates.
 </footer>
 
 <script>
 const MEAL_PLAN = [
   {
-    day: "Mon", title: "Monday",
+    day: "Mon", title: "Monday", tag: "No Eggs for Her",
     meals: [
-      { time: "Breakfast", dish: "Spinach Omelette + Oats", h: "1 whole + 4 whites, 40g oats (in water)", w: "1 whole + 2 whites, 20g oats (in water)" },
+      { time: "Breakfast", dish: "Oats + Masala Protein (Veggie Omelette for H / HP Paneer for W)", h: "40g oats (in water) + masala omelette (1 whole + 4 whites with onion, tomato, capsicum, coriander)", w: "20g oats (in water) + 60g HP paneer sautéed with onion, tomato & capsicum (egg-free)" },
       { time: "Mid-Morning", dish: "Guava + Soaked Almonds", h: "1 guava + 5 almonds", w: "1/2 guava + 3 almonds" },
-      { time: "Lunch", dish: "HP Paneer Bhurji + Quinoa + Palak", h: "120g HP paneer, 1 bowl quinoa, palak sabzi, salad", w: "60g HP paneer, 1/2 bowl quinoa, palak sabzi, salad" },
+      { time: "Lunch", dish: "HP Paneer Bhurji + Quinoa + Cooked Palak Sabzi", h: "120g HP paneer, 1 bowl quinoa, cooked palak sabzi, salad", w: "60g HP paneer, 1/2 bowl quinoa, cooked palak sabzi, salad" },
       { time: "Evening / Pre-Workout", dish: "Skyr + Banana + Black Coffee", h: "100g Skyr + 1/2 banana + black coffee", w: "60g Skyr + black coffee" },
       { time: "Post-Workout", dish: "Whey Protein (in water)", h: "1 scoop", w: "1 scoop" },
       { time: "Dinner", dish: "HP Paneer & Broccoli Stir-fry + Brown Rice + Yogurt", h: "120g HP paneer, 1 bowl brown rice, 100g Greek yogurt", w: "60g HP paneer, 1/2 bowl brown rice, 60g Greek yogurt" }
     ]
   },
   {
-    day: "Tue", title: "Tuesday",
+    day: "Tue", title: "Tuesday", tag: "Paneer Sandwich Day",
     meals: [
-      { time: "Breakfast", dish: "Egg & Veg Sandwich + Skyr", h: "2 whole-wheat slices, 1 whole + 3 whites, 1 low-fat cheese slice, 100g Skyr", w: "1 whole-wheat slice, 1 whole + 1 white, 1/2 cheese slice, 60g Skyr" },
+      { time: "Breakfast", dish: "Grilled HP Paneer & Veg Sandwich + Skyr", h: "2 whole-wheat slices, 80g HP paneer + veggies, 1 low-fat cheese slice, 100g Skyr", w: "1 whole-wheat slice, 50g HP paneer + veggies, 1/2 low-fat cheese slice, 60g Skyr" },
       { time: "Mid-Morning", dish: "Apple + Walnuts", h: "1 medium apple + 2 walnuts", w: "1/2 apple + 1 walnut" },
       { time: "Lunch", dish: "HP Paneer Tikka + Brown Rice + Bhindi/Beans", h: "120g HP paneer, 1 bowl brown rice, green veg, salad", w: "60g HP paneer, 1/2 bowl brown rice, green veg, salad" },
       { time: "Evening / Pre-Workout", dish: "Roasted Chana + Black Coffee", h: "30g roasted chana + 1/2 banana + black coffee", w: "20g roasted chana + black coffee" },
@@ -581,20 +590,20 @@ const MEAL_PLAN = [
     ]
   },
   {
-    day: "Wed", title: "Wednesday",
+    day: "Wed", title: "Wednesday", tag: "",
     meals: [
       { time: "Breakfast", dish: "Savory Oats Upma + Boiled Eggs", h: "40g oats + veggies, 1 whole + 5 whites", w: "20g oats + veggies, 1 whole + 2 whites" },
       { time: "Mid-Morning", dish: "Papaya + Almonds", h: "1 bowl papaya + 5 almonds", w: "1/2 bowl papaya + 3 almonds" },
       { time: "Lunch", dish: "Light Moong Dal + Grilled HP Paneer + Quinoa", h: "1 bowl dal, 100g HP paneer, 1 bowl quinoa, salad", w: "1/2 bowl dal, 60g HP paneer, 1/2 bowl quinoa, salad" },
       { time: "Evening / Pre-Workout", dish: "Moong Sprouts + Black Coffee", h: "1 bowl sprouts + black coffee", w: "1/2 bowl sprouts (with lemon) + black coffee" },
       { time: "Post-Workout", dish: "Whey Protein (in water)", h: "1 scoop", w: "1 scoop" },
-      { time: "Dinner", dish: "Egg Bhurji + Roti + Spinach/Mushroom + Yogurt", h: "2 whole + 4 whites, 1 small roti, 100g Greek yogurt", w: "1 whole + 2 whites, 1 small roti, 60g Greek yogurt" }
+      { time: "Dinner", dish: "Egg Bhurji + Roti + Garlic Spinach & Mushroom + Yogurt", h: "2 whole + 4 whites, 1 small roti, cooked spinach & mushroom, 100g Greek yogurt", w: "1 whole + 2 whites, 1 small roti, cooked spinach & mushroom, 60g Greek yogurt" }
     ]
   },
   {
-    day: "Thu", title: "Thursday",
+    day: "Thu", title: "Thursday", tag: "Pure Veg (No Eggs for Both)",
     meals: [
-      { time: "Breakfast", dish: "Skyr Oats Bowl + Boiled Egg Whites", h: "150g Skyr, 30g oats, chia, cinnamon, 4 egg whites", w: "100g Skyr, 20g oats, chia, cinnamon, 2 egg whites" },
+      { time: "Breakfast", dish: "Skyr Oats Bowl + Grilled HP Paneer", h: "150g Skyr, 30g oats, chia, cinnamon + 60g grilled HP paneer", w: "100g Skyr, 20g oats, chia, cinnamon + 30g grilled HP paneer" },
       { time: "Mid-Morning", dish: "Pear / Guava + Walnuts", h: "1 fruit + 2 walnuts", w: "1/2 fruit + 1 walnut" },
       { time: "Lunch", dish: "HP Paneer & Capsicum Stir-fry + Quinoa", h: "120g HP paneer, 1 bowl quinoa, salad", w: "60g HP paneer, 1/2 bowl quinoa, salad" },
       { time: "Evening / Pre-Workout", dish: "Greek Yogurt + Black Coffee", h: "100g Greek yogurt + 1/2 banana + black coffee", w: "60g Greek yogurt + black coffee" },
@@ -603,29 +612,29 @@ const MEAL_PLAN = [
     ]
   },
   {
-    day: "Fri", title: "Friday",
+    day: "Fri", title: "Friday", tag: "",
     meals: [
       { time: "Breakfast", dish: "HP Paneer-Stuffed Besan Chilla + Egg Whites", h: "2 chillas (60g HP paneer), 4 egg whites", w: "1 chilla (30g HP paneer), 2 egg whites" },
       { time: "Mid-Morning", dish: "Apple + Almonds", h: "1 medium apple + 5 almonds", w: "1/2 apple + 3 almonds" },
-      { time: "Lunch", dish: "Palak HP Paneer (low oil) + Roti + Salad", h: "120g HP paneer, 1.5 small rotis, salad", w: "60g HP paneer, 1 small roti, salad" },
+      { time: "Lunch", dish: "Palak HP Paneer (low oil) + Roti + Salad", h: "120g HP paneer in palak gravy, 1.5 small rotis, salad", w: "60g HP paneer in palak gravy, 1 small roti, salad" },
       { time: "Evening / Pre-Workout", dish: "Roasted Chana + Black Coffee", h: "30g roasted chana + 1/2 banana + black coffee", w: "20g roasted chana + black coffee" },
       { time: "Post-Workout", dish: "Whey Protein (in water)", h: "1 scoop", w: "1 scoop" },
       { time: "Dinner", dish: "Grilled HP Paneer / Tofu + Quinoa + Green Beans + Yogurt", h: "120g HP paneer/tofu, 1 bowl quinoa, 100g Greek yogurt", w: "60g HP paneer/tofu, 1/2 bowl quinoa, 60g Greek yogurt" }
     ]
   },
   {
-    day: "Sat", title: "Saturday",
+    day: "Sat", title: "Saturday", tag: "Paneer Sandwich Day",
     meals: [
-      { time: "Breakfast", dish: "Grilled HP Paneer Sandwich + Egg Whites", h: "2 bread slices, 80g HP paneer, 1 low-fat cheese slice, 4 whites", w: "1 bread slice, 40g HP paneer, 1/2 cheese slice, 2 whites" },
+      { time: "Breakfast", dish: "Grilled HP Paneer Sandwich + Boiled Egg Whites (on the side)", h: "2 bread slices, 80g HP paneer, 1 low-fat cheese slice + 4 boiled egg whites on side", w: "1 bread slice, 40g HP paneer, 1/2 cheese slice + 2 boiled egg whites on side" },
       { time: "Mid-Morning", dish: "Papaya + Walnuts", h: "1 bowl papaya + 2 walnuts", w: "1/2 bowl papaya + 1 walnut" },
       { time: "Lunch", dish: "HP Paneer Tikka + Brown Rice + Mix Veg + Skyr", h: "120g HP paneer, 1 bowl brown rice, 100g Skyr", w: "60g HP paneer, 1/2 bowl brown rice, 60g Skyr" },
       { time: "Evening / Pre-Workout", dish: "Sprouts Chaat + Black Coffee", h: "1 bowl sprouts chaat + black coffee", w: "1/2 bowl sprouts chaat (with lemon) + black coffee" },
       { time: "Post-Workout", dish: "Whey Protein (in water)", h: "1 scoop", w: "1 scoop" },
-      { time: "Dinner", dish: "Spinach Omelette + Quinoa + Stir-fried Veggies + Skyr", h: "2 whole + 4 whites, 1 bowl quinoa, 100g Skyr", w: "1 whole + 2 whites, 1/2 bowl quinoa, 60g Skyr" }
+      { time: "Dinner", dish: "Masala Veggie Omelette + Quinoa + Garlic Spinach & Veggies + Skyr", h: "2 whole + 4 whites (onion, tomato, capsicum, coriander), 1 bowl quinoa, sautéed garlic spinach & veggies on the side, 100g Skyr", w: "1 whole + 2 whites (onion, tomato, capsicum, coriander), 1/2 bowl quinoa, sautéed garlic spinach & veggies on the side, 60g Skyr" }
     ]
   },
   {
-    day: "Sun", title: "Sunday",
+    day: "Sun", title: "Sunday", tag: "",
     meals: [
       { time: "Breakfast", dish: "Veg Poha + Boiled Eggs", h: "40g dry poha, 1 whole + 5 whites", w: "25g dry poha (with lemon), 1 whole + 2 whites" },
       { time: "Mid-Morning", dish: "Guava + Almonds", h: "1 guava + 5 almonds", w: "1/2 guava + 3 almonds" },
@@ -641,8 +650,8 @@ const GROCERY_LIST = [
   {
     category: "Proteins & Dairy",
     items: [
-      { id: "p1", name: "High-Protein Paneer (55g P / 200g)", qty: "2.2 kg (11 packs × 200g — order in 2 batches)" },
-      { id: "p2", name: "Eggs", qty: "80 eggs (2.5–3 trays)" },
+      { id: "p1", name: "High-Protein Paneer (55g P / 200g)", qty: "2.4 kg (12 packs × 200g — order in 2 batches; or 11 packs + 1 Tofu)" },
+      { id: "p2", name: "Eggs", qty: "65 eggs (62 needed — 2 trays + 5 eggs)" },
       { id: "p3", name: "Skyr Curd (Plain)", qty: "1.4 kg (6 × 225g packs — order in 2 batches)" },
       { id: "p4", name: "Greek Yogurt (Plain, Unsweetened)", qty: "800g – 1 kg (order in 2 batches)" },
       { id: "p5", name: "Whey Protein", qty: "~500g (14 scoops total)" },
@@ -668,12 +677,12 @@ const GROCERY_LIST = [
   {
     category: "Fresh Vegetables",
     items: [
-      { id: "v1", name: "Spinach (Palak)", qty: "3–4 bunches (~750g)" },
+      { id: "v1", name: "Spinach (Palak)", qty: "3 bunches (~700g — Mon lunch, Wed dinner, Fri Palak Paneer, Sat dinner side)" },
       { id: "v2", name: "Methi (Fenugreek)", qty: "1 bunch" },
       { id: "v3", name: "Lauki (Bottle Gourd)", qty: "1 small (~400g)" },
       { id: "v4", name: "Broccoli", qty: "1 medium head (~350g)" },
       { id: "v5", name: "Green Beans / Bhindi", qty: "500g" },
-      { id: "v6", name: "Capsicum (Bell Peppers)", qty: "3–4 medium" },
+      { id: "v6", name: "Capsicum (Bell Peppers)", qty: "4–5 medium (omelettes, stir-fries & sandwiches)" },
       { id: "v7", name: "Mushrooms", qty: "1 pack (200g)" },
       { id: "v8", name: "Cucumber", qty: "6–7 medium (daily salads)" },
       { id: "v9", name: "Carrots", qty: "4–5 medium" },
@@ -705,9 +714,13 @@ function renderMealPlan(filterDay = "all") {
   MEAL_PLAN.filter(d => filterDay === "all" || d.day === filterDay).forEach(d => {
     const card = document.createElement("div");
     card.className = "day-card";
+    const tagHtml = d.tag ? `<span class="badge badge-veg">${d.tag}</span>` : "";
     card.innerHTML = `
       <div class="day-header">
-        <h3>${d.title}</h3>
+        <div class="day-header-left">
+          <h3>${d.title}</h3>
+          ${tagHtml}
+        </div>
         <div>
           <span class="badge badge-him">H: ~1,950 kcal | ~140g P</span>
           <span class="badge badge-her">W: ~1,250 kcal | ~80g P</span>
@@ -729,7 +742,7 @@ function renderMealPlan(filterDay = "all") {
 }
 
 // Render Shopping List with localStorage persistence
-const STORAGE_KEY = "gaurav_apoorva_shop_v1";
+const STORAGE_KEY = "gaurav_apoorva_shop_v4";
 let checkedMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
 
 function updateShopProgress() {
@@ -808,8 +821,9 @@ renderShoppingList();
 {
   "meta": {
     "document_purpose": "Shared 7-Day Eggetarian Diet Plan, Supplement Schedule, Health Tips, and Interactive Grocery List for Gaurav & Apoorva",
+    "version": "v4",
     "last_updated": "2026-12-02",
-    "instructions_for_next_ai_agent": "Use this structured JSON to understand the couple's complete medical history, InBody metrics, dietary preferences, calorie/protein targets, and current meal plan. When the user asks to modify meals, swap ingredients, adjust calories, or update blood test results, recalculate portions for both Him (H) and Her (W), update the visible HTML tables/shopping list, and keep this hidden JSON block updated."
+    "instructions_for_next_ai_agent": "Use this structured JSON to understand the couple's complete medical history, InBody metrics, dietary preferences, no-egg day restrictions, calorie/protein targets, and current meal plan. When the user asks to modify meals, swap ingredients, adjust calories, or update blood test results, recalculate portions for both Him (H) and Her (W), respect all no-egg day rules and exclusions, update the visible HTML tables/shopping list, and keep this hidden JSON block updated."
   },
   "profiles": {
     "him": {
@@ -964,6 +978,20 @@ renderShoppingList();
   "dietary_preferences": {
     "diet_type": "Eggetarian (Vegetarian + Eggs)",
     "shared_cooking_rule": "Cook one common meal and serve different portions for Him (H) and Her (W)",
+    "no_egg_days": {
+      "her": [
+        "Monday",
+        "Thursday"
+      ],
+      "him": [
+        "Thursday"
+      ]
+    },
+    "taste_preferences": [
+      "Do NOT put eggs in sandwiches \u2014 always make sandwiches with High-Protein Paneer instead.",
+      "Do NOT put spinach in omelettes \u2014 make masala veggie omelettes with onion, tomato, capsicum, and coriander instead.",
+      "Spinach IS liked and welcome in lunch and dinner dishes (e.g., palak sabzi, palak paneer, saut\u00e9ed garlic spinach) \u2014 always cook thoroughly for Apoorva's thyroid."
+    ],
     "available_staples": [
       "High-Protein Paneer (55g protein per 200g)",
       "Eggs",
@@ -979,6 +1007,10 @@ renderShoppingList();
     ],
     "excluded_items": [
       "Soy chunks (removed due to Apoorva's elevated uric acid of 6.92 mg/dL)",
+      "Egg sandwiches (disliked \u2014 use paneer sandwiches)",
+      "Spinach in omelettes (disliked \u2014 keep spinach for lunch and dinner only)",
+      "Eggs for Apoorva on Mondays and Thursdays",
+      "Eggs for Gaurav on Thursdays",
       "Meat/Fish (vegetarian + eggs only)",
       "High-sugar fruits, refined carbs, full-fat paneer"
     ]
