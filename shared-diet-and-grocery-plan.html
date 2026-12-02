@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaurav &amp; Apoorva — Shared Diet, Supplements &amp; Shopping Planner</title>
+<style>
+  :root {
+    --bg: #f6f8f7;
+    --surface: #ffffff;
+    --surface-soft: #f0f5f2;
+    --border: #dfe7e2;
+    --text: #1c2822;
+    --muted: #5a6b62;
+    --primary: #1f6f54;
+    --primary-light: #e6f4ee;
+    --primary-dark: #15523d;
+    --him: #1d5b8c;
+    --him-bg: #eaf3fa;
+    --her: #9c3d69;
+    --her-bg: #faedf3;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --shadow: 0 4px 18px rgba(20, 40, 30, 0.06);
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    padding-bottom: 60px;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #164e3b 0%, #1f6f54 60%, #2a8768 100%);
+    color: #fff;
+    padding: 32px 20px 26px;
+    text-align: center;
+  }
+  header h1 {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  header p {
+    color: rgba(255,255,255,0.88);
+    font-size: 0.96rem;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  /* Sticky Navigation */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .nav-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .nav-btn:hover { background: var(--surface-soft); }
+  .nav-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 2px 8px rgba(31,111,84,0.25);
+  }
+
+  main {
+    max-width: 1120px;
+    margin: 24px auto 0;
+    padding: 0 16px;
+  }
+
+  .section { display: none; animation: fadeIn 0.25s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  h2 {
+    font-size: 1.35rem;
+    margin-bottom: 14px;
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  h3 {
+    font-size: 1.08rem;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+
+  /* Grid & Cards */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 18px;
+    margin-bottom: 22px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .card-him { border-top: 4px solid var(--him); }
+  .card-her { border-top: 4px solid var(--her); }
+  .card-shared { border-top: 4px solid var(--primary); }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  .badge-him { background: var(--him-bg); color: var(--him); }
+  .badge-her { background: var(--her-bg); color: var(--her); }
+  .badge-shared { background: var(--primary-light); color: var(--primary-dark); }
+  .badge-warn { background: var(--warn-bg); color: var(--warn); }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .stat-box {
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
+  }
+  .stat-box .val { font-size: 1.05rem; font-weight: 700; display: block; }
+  .stat-box .lbl { font-size: 0.75rem; color: var(--muted); }
+
+  ul.clean { list-style: none; padding: 0; }
+  ul.clean li {
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 8px;
+    font-size: 0.93rem;
+  }
+  ul.clean li::before {
+    content: "•";
+    color: var(--primary);
+    font-weight: 700;
+    position: absolute;
+    left: 4px;
+  }
+
+  /* Portion Guide Banner */
+  .banner {
+    background: var(--primary-light);
+    border: 1px solid #c5e3d6;
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    font-size: 0.9rem;
+    color: var(--primary-dark);
+  }
+
+  /* Day Filter Pills */
+  .day-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .day-pill {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--muted);
+  }
+  .day-pill.active {
+    background: var(--primary-dark);
+    color: #fff;
+    border-color: var(--primary-dark);
+  }
+
+  /* Meal Plan Cards */
+  .day-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 18px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .day-header {
+    background: var(--surface-soft);
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .day-header h3 { margin: 0; color: var(--primary-dark); }
+  .meals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+    padding: 16px;
+  }
+  .meal-box {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: #fcfdfd;
+  }
+  .meal-time {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .meal-dish {
+    font-weight: 700;
+    font-size: 0.96rem;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .portion-line {
+    font-size: 0.86rem;
+    margin-bottom: 4px;
+    display: flex;
+    gap: 6px;
+    align-items: baseline;
+  }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    margin-top: 8px;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    background: var(--surface-soft);
+    color: var(--primary-dark);
+    font-weight: 700;
+    font-size: 0.84rem;
+  }
+
+  /* Interactive Grocery Checklist */
+  .shop-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .progress-wrap {
+    flex: 1;
+    min-width: 200px;
+  }
+  .progress-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .progress-bar {
+    height: 10px;
+    background: var(--surface-soft);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--primary);
+    transition: width 0.25s ease;
+  }
+  .btn-outline {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-outline:hover { background: var(--surface-soft); }
+
+  .shop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 18px;
+  }
+  .shop-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 6px;
+    border-bottom: 1px dashed var(--border);
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .shop-item:last-child { border-bottom: none; }
+  .shop-item input[type="checkbox"] {
+    width: 19px;
+    height: 19px;
+    accent-color: var(--primary);
+    margin-top: 2px;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .shop-item.checked .item-name {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+  .shop-item.checked { opacity: 0.6; }
+  .item-name { font-weight: 600; font-size: 0.93rem; display: block; }
+  .item-qty { font-size: 0.82rem; color: var(--muted); }
+
+  .alert-box {
+    background: var(--warn-bg);
+    border: 1px solid #f5d08a;
+    border-radius: var(--radius);
+    padding: 14px 18px;
+    margin-top: 16px;
+    font-size: 0.9rem;
+    color: #78350f;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  @media print {
+    nav, .day-pills, .shop-toolbar button { display: none !important; }
+    .section { display: block !important; page-break-after: always; }
+    body { background: #fff; }
+    .card, .day-card { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Gaurav &amp; Apoorva — Shared Health &amp; Diet Planner</h1>
+  <p>One Kitchen, Tailored Portions • Eggetarian Fat Loss &amp; Muscle Plan • Vitamins, Medical Tips &amp; Interactive Shopping List</p>
+</header>
+
+<nav>
+  <button class="nav-btn active" data-target="plan">7-Day Diet Plan</button>
+  <button class="nav-btn" data-target="shop">Shopping List</button>
+  <button class="nav-btn" data-target="supps">Vitamins &amp; Tips</button>
+  <button class="nav-btn" data-target="overview">Targets &amp; Labs</button>
+</nav>
+
+<main>
+
+  <!-- SECTION 1: 7-DAY DIET PLAN -->
+  <section id="plan" class="section active">
+    <div class="banner">
+      <strong>Shared Kitchen Portion Guide:</strong> Cook one common dish and serve by portion.
+      <span class="badge badge-him">H = Him (1,900–2,000 kcal | 135–145g P)</span>
+      <span class="badge badge-her">W = Her (1,200–1,300 kcal | 75–85g P)</span><br>
+      <strong>HP Paneer</strong> = High-Protein Paneer (55g protein / 200g) &bull;
+      <strong>1 bowl Quinoa/Brown Rice</strong> = 45g dry (~140g cooked); <strong>1/2 bowl</strong> = 25g dry &bull;
+      <strong>Oil</strong> = max 2.5 tsp/day (H) &amp; 1.5 tsp/day (W) &bull;
+      <strong>Soy Chunks Removed</strong> (for uric acid management).
+    </div>
+
+    <div class="day-pills" id="dayPills">
+      <button class="day-pill active" data-day="all">All 7 Days</button>
+      <button class="day-pill" data-day="Mon">Mon</button>
+      <button class="day-pill" data-day="Tue">Tue</button>
+      <button class="day-pill" data-day="Wed">Wed</button>
+      <button class="day-pill" data-day="Thu">Thu</button>
+      <button class="day-pill" data-day="Fri">Fri</button>
+      <button class="day-pill" data-day="Sat">Sat</button>
+      <button class="day-pill" data-day="Sun">Sun</button>
+    </div>
+
+    <div id="mealPlanContainer"></div>
+  </section>
+
+  <!-- SECTION 2: INTERACTIVE SHOPPING LIST -->
+  <section id="shop" class="section">
+    <div class="shop-toolbar">
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>Weekly Shopping Progress</span>
+          <span id="shopCount">0 / 0 items</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="shopFill"></div></div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-outline" id="resetShopBtn">Reset Checklist</button>
+        <button class="btn-outline" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+
+    <div class="banner">
+      <strong>Freshness Tip:</strong> Order fresh High-Protein Paneer, Skyr, and Greek Yogurt in <strong>two batches</strong> (Sunday &amp; Thursday) so dairy stays fresh all week. Checked items are automatically saved on your device.
+    </div>
+
+    <div class="shop-grid" id="shopContainer"></div>
+  </section>
+
+  <!-- SECTION 3: VITAMINS, MEDS & PERSONALIZED TIPS -->
+  <section id="supps" class="section">
+    <h2>Daily Vitamins &amp; Medication Schedule</h2>
+    <div class="grid-2">
+      <div class="card card-him">
+        <h3><span class="badge badge-him">HIM</span> Gaurav's Supplement Schedule</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Timing</th><th>Tablet / Supplement</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td><strong>With Breakfast</strong></td><td>Vitamin B12 + Biotin</td><td>Water-soluble B vitamins support daytime energy.</td></tr>
+              <tr><td><strong>With Lunch</strong></td><td>Vitamin D3 + Fish Oil</td><td>Fat-soluble; best absorbed with your largest meal.</td></tr>
+              <tr><td><strong>After Dinner / Bedtime</strong></td><td>Cholesterol Tablet</td><td>Take per doctor's prescription (statins peak at night).</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="alert-box">
+          <strong>Lab &amp; Homocysteine Note:</strong> Pause <strong>Biotin 48–72 hours before</strong> any blood test (can skew thyroid/hormone tests). Ask your doctor if your B12 includes <strong>Folic Acid (B9)</strong> to help lower Homocysteine (29.59 µmol/L).
+        </div>
+      </div>
+
+      <div class="card card-her">
+        <h3><span class="badge badge-her">HER</span> Apoorva's Medication Schedule</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Timing</th><th>Tablet / Supplement</th><th>Key Rule</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Waking Up (Empty Stomach)</strong></td><td>Thyroid Tablet (1 daily)</td><td>Plain water only. Wait <strong>45–60 min</strong> before coffee or breakfast.</td></tr>
+              <tr><td><strong>Once a Week (After Lunch)</strong></td><td>Vitamin D3 Capsule</td><td>Pick a fixed day (e.g., Sunday) right after lunch for best absorption.</td></tr>
+              <tr><td><strong>Iron (Food Focus)</strong></td><td>No iron pill currently</td><td>Boost via food + lemon/guava. If prescribed later, space <strong>4+ hours</strong> after thyroid pill.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="alert-box">
+          <strong>Retest Reminder:</strong> Since blood tests were from Aug 2026, retest <strong>TSH, Prolactin, Vitamin D &amp; Iron Profile</strong> soon to verify thyroid dosage and check if an iron or folate supplement is needed.
+        </div>
+      </div>
+    </div>
+
+    <h2>Personalized Health &amp; Lifestyle Tips</h2>
+    <div class="grid-2">
+      <div class="card card-him">
+        <h3><span class="badge badge-him">HIM</span> Tips for Gaurav</h3>
+        <ul class="clean">
+          <li><strong>Hydration (3.5–4L/day):</strong> Essential because your Hematocrit/PCV was slightly elevated (53.7%). Mention this value to your doctor at your next checkup.</li>
+          <li><strong>Insulin &amp; Triglyceride Control:</strong> Measure dry quinoa/brown rice (45g) and cooking oil (max 2.5 tsp/day). Walk <strong>15–20 minutes after dinner</strong> to improve insulin sensitivity.</li>
+          <li><strong>Cholesterol Guardrails:</strong> Limit egg yolks to 1–2/day and sandwich cheese to 1–2 low-fat slices/week.</li>
+          <li><strong>Testosterone &amp; Muscle Support:</strong> Dropping visceral fat, lifting weights consistently, fixing Vitamin D (15.4), and getting healthy fats (walnuts, almonds, fish oil) will support your testosterone (292 ng/dL).</li>
+        </ul>
+      </div>
+
+      <div class="card card-her">
+        <h3><span class="badge badge-her">HER</span> Tips for Apoorva</h3>
+        <ul class="clean">
+          <li><strong>Boost Iron Absorption Naturally:</strong> Squeeze fresh <strong>lemon juice</strong> on poha, dal, sprouts, and salads. Eat <strong>guava</strong> mid-morning (high Vitamin C) and cook sabzi/dal in a <strong>cast-iron kadhai</strong> when possible.</li>
+          <li><strong>Tea/Coffee Spacing:</strong> Avoid tea or coffee for at least <strong>1 hour before and after</strong> lunch and dinner, as tannins block plant iron absorption.</li>
+          <li><strong>Thyroid-Friendly Greens:</strong> Always cook spinach, broccoli, and methi thoroughly rather than eating them raw.</li>
+          <li><strong>Uric Acid Hydration (2.5–3L/day):</strong> Stay well-hydrated to flush excess uric acid (6.92 mg/dL); soy chunks are excluded from the menu for this reason.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: TARGETS & LAB OVERVIEW -->
+  <section id="overview" class="section">
+    <h2>Body Composition Targets &amp; Key Lab Markers</h2>
+    <div class="grid-2">
+      <div class="card card-him">
+        <h3><span class="badge badge-him">HIM</span> Gaurav (29M &bull; 177 cm &bull; 97 kg)</h3>
+        <div class="stat-row">
+          <div class="stat-box"><span class="val">1,900–2,000</span><span class="lbl">Daily kcal Target</span></div>
+          <div class="stat-box"><span class="val">135–145g</span><span class="lbl">Daily Protein</span></div>
+          <div class="stat-box"><span class="val">1,681 kcal</span><span class="lbl">InBody BMR</span></div>
+        </div>
+        <ul class="clean">
+          <li><strong>InBody:</strong> SMM 34.3 kg (Normal), Body Fat 36.3 kg (37.5%), Visceral Fat Level 18, Target Weight 71.4 kg.</li>
+          <li><strong>Lipids:</strong> Triglycerides 304 mg/dL (High), LDL 133 mg/dL (High), Total Chol 217 mg/dL.</li>
+          <li><strong>Metabolic:</strong> Fasting Insulin 23.49 µU/mL (High), Fasting Glucose 100.8 mg/dL, HbA1c 5.3% (Normal).</li>
+          <li><strong>Vitamins &amp; Others:</strong> Homocysteine 29.59 µmol/L (High), B12 196 pg/mL (Low), Vit D 15.4 ng/mL (Deficient), Testosterone 292 ng/dL, PCV 53.7%, eGFR 127 (Normal).</li>
+        </ul>
+      </div>
+
+      <div class="card card-her">
+        <h3><span class="badge badge-her">HER</span> Apoorva (28F &bull; 143 cm &bull; 66.3 kg)</h3>
+        <div class="stat-row">
+          <div class="stat-box"><span class="val">1,200–1,300</span><span class="lbl">Daily kcal Target</span></div>
+          <div class="stat-box"><span class="val">75–85g</span><span class="lbl">Daily Protein</span></div>
+          <div class="stat-box"><span class="val">1,083 kcal</span><span class="lbl">InBody BMR</span></div>
+        </div>
+        <ul class="clean">
+          <li><strong>InBody:</strong> SMM 17.6 kg, Body Fat 33.3 kg (50.2%), Visceral Fat Level 18, Target Weight 43.0 kg.</li>
+          <li><strong>Hormones:</strong> TSH 26.33 µIU/mL (Severe Hypothyroidism), Prolactin 49.8 ng/mL (High), AMH 2.89 (Normal).</li>
+          <li><strong>Iron &amp; Uric Acid:</strong> Serum Iron 46.2 µg/dL (Low), Transferrin Sat 10.4% (Low), RDW-CV 17.5%, Uric Acid 6.92 mg/dL (High).</li>
+          <li><strong>Lipids &amp; Inflammation:</strong> Triglycerides 259, LDL 134, HDL 33 (Low), hs-CRP 3.92, Homocysteine 20.04, Vit D 12.7, HbA1c 5.7% (Borderline), eGFR 109 (Normal).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Shared Diet &amp; Health Planner &bull; Contains embedded hidden AI handoff data for easy future updates.
+</footer>
+
+<script>
+const MEAL_PLAN = [
+  {
+    day: "Mon", title: "Monday",
+    meals: [
+      { time: "Breakfast", dish: "Spinach Omelette + Oats", h: "1 whole + 4 whites, 40g oats (in water)", w: "1 whole + 2 whites, 20g oats (in water)" },
+      { time: "Mid-Morning", dish: "Guava + Soaked Almonds", h: "1 guava + 5 almonds", w: "1/2 guava + 3 almonds" },
+      { time: "Lunch", dish: "HP Paneer Bhurji + Quinoa + Palak", h: "120g HP paneer, 1 bowl quinoa, palak sabzi, salad", w: "60g HP paneer, 1/2 bowl quinoa, palak sabzi, salad" },
+      { time: "Evening / Pre-Workout", dish: "Skyr + Banana + Black Coffee", h: "100g Skyr + 1/2 banana + black coffee", w: "60g Skyr + black coffee" },
+      { time: "Post-Workout", dish: "Whey Protein (in water)", h: "1 scoop", w: "1 scoop" },
+      { time: "Dinner", dish: "HP Paneer & Broccoli Stir-fry + Brown Rice + Yogurt", h: "120g HP paneer, 1 bowl brown rice, 100g Greek yogurt", w: "60g HP paneer, 1/2 bowl brown rice, 60g Greek yogurt" }
+    ]
+  },
+  {
+    day: "Tue", title: "Tuesday",
+    meals: [
+      { time: "Breakfast", dish: "Egg & Veg Sandwich + Skyr", h: "2 whole-wheat slices, 1 whole + 3 whites, 1 low-fat cheese slice, 100g Skyr", w: "1 whole-wheat slice, 1 whole + 1 white, 1/2 cheese slice, 60g Skyr" },
+      { time: "Mid-Morning", dish: "Apple + Walnuts", h: "1 medium apple + 2 walnuts", w: "1/2 apple + 1 walnut" },
+      { time: "Lunch", dish: "HP Paneer Tikka + Brown Rice + Bhindi/Beans", h: "120g HP paneer, 1 bowl brown rice, green veg, salad", w: "60g HP paneer, 1/2 bowl brown rice, green veg, salad" },
+      { time: "Evening / Pre-Workout", dish: "Roasted Chana + Black Coffee", h: "30g roasted chana + 1/2 banana + black coffee", w: "20g roasted chana + black coffee" },
+      { time: "Post-Workout", dish: "Whey Protein (in water)", h: "1 scoop", w: "1 scoop" },
+      { time: "Dinner", dish: "HP Paneer Curry + Roti + Methi/Lauki + Skyr", h: "100g HP paneer, 1.5 small rotis, 100g Skyr", w: "60g HP paneer, 1 small roti, 60g Skyr" }
+    ]
+  },
+  {
+    day: "Wed", title: "Wednesday",
+    meals: [
+      { time: "Breakfast", dish: "Savory Oats Upma + Boiled Eggs", h: "40g oats + veggies, 1 whole + 5 whites", w: "20g oats + veggies, 1 whole + 2 whites" },
+      { time: "Mid-Morning", dish: "Papaya + Almonds", h: "1 bowl papaya + 5 almonds", w: "1/2 bowl papaya + 3 almonds" },
+      { time: "Lunch", dish: "Light Moong Dal + Grilled HP Paneer + Quinoa", h: "1 bowl dal, 100g HP paneer, 1 bowl quinoa, salad", w: "1/2 bowl dal, 60g HP paneer, 1/2 bowl quinoa, salad" },
+      { time: "Evening / Pre-Workout", dish: "Moong Sprouts + Black Coffee", h: "1 bowl sprouts + black coffee", w: "1/2 bowl sprouts (with lemon) + black coffee" },
+      { time: "Post-Workout", dish: "Whey Protein (in water)", h: "1 scoop", w: "1 scoop" },
+      { time: "Dinner", dish: "Egg Bhurji + Roti + Spinach/Mushroom + Yogurt", h: "2 whole + 4 whites, 1 small roti, 100g Greek yogurt", w: "1 whole + 2 whites, 1 small roti, 60g Greek yogurt" }
+    ]
+  },
+  {
+    day: "Thu", title: "Thursday",
+    meals: [
+      { time: "Breakfast", dish: "Skyr Oats Bowl + Boiled Egg Whites", h: "150g Skyr, 30g oats, chia, cinnamon, 4 egg whites", w: "100g Skyr, 20g oats, chia, cinnamon, 2 egg whites" },
+      { time: "Mid-Morning", dish: "Pear / Guava + Walnuts", h: "1 fruit + 2 walnuts", w: "1/2 fruit + 1 walnut" },
+      { time: "Lunch", dish: "HP Paneer & Capsicum Stir-fry + Quinoa", h: "120g HP paneer, 1 bowl quinoa, salad", w: "60g HP paneer, 1/2 bowl quinoa, salad" },
+      { time: "Evening / Pre-Workout", dish: "Greek Yogurt + Black Coffee", h: "100g Greek yogurt + 1/2 banana + black coffee", w: "60g Greek yogurt + black coffee" },
+      { time: "Post-Workout", dish: "Whey Protein (in water)", h: "1 scoop", w: "1 scoop" },
+      { time: "Dinner", dish: "HP Paneer Pulao (Brown Rice + Veggies) + Skyr Raita", h: "120g HP paneer, 1 bowl brown rice, 100g Skyr raita", w: "60g HP paneer, 1/2 bowl brown rice, 60g Skyr raita" }
+    ]
+  },
+  {
+    day: "Fri", title: "Friday",
+    meals: [
+      { time: "Breakfast", dish: "HP Paneer-Stuffed Besan Chilla + Egg Whites", h: "2 chillas (60g HP paneer), 4 egg whites", w: "1 chilla (30g HP paneer), 2 egg whites" },
+      { time: "Mid-Morning", dish: "Apple + Almonds", h: "1 medium apple + 5 almonds", w: "1/2 apple + 3 almonds" },
+      { time: "Lunch", dish: "Palak HP Paneer (low oil) + Roti + Salad", h: "120g HP paneer, 1.5 small rotis, salad", w: "60g HP paneer, 1 small roti, salad" },
+      { time: "Evening / Pre-Workout", dish: "Roasted Chana + Black Coffee", h: "30g roasted chana + 1/2 banana + black coffee", w: "20g roasted chana + black coffee" },
+      { time: "Post-Workout", dish: "Whey Protein (in water)", h: "1 scoop", w: "1 scoop" },
+      { time: "Dinner", dish: "Grilled HP Paneer / Tofu + Quinoa + Green Beans + Yogurt", h: "120g HP paneer/tofu, 1 bowl quinoa, 100g Greek yogurt", w: "60g HP paneer/tofu, 1/2 bowl quinoa, 60g Greek yogurt" }
+    ]
+  },
+  {
+    day: "Sat", title: "Saturday",
+    meals: [
+      { time: "Breakfast", dish: "Grilled HP Paneer Sandwich + Egg Whites", h: "2 bread slices, 80g HP paneer, 1 low-fat cheese slice, 4 whites", w: "1 bread slice, 40g HP paneer, 1/2 cheese slice, 2 whites" },
+      { time: "Mid-Morning", dish: "Papaya + Walnuts", h: "1 bowl papaya + 2 walnuts", w: "1/2 bowl papaya + 1 walnut" },
+      { time: "Lunch", dish: "HP Paneer Tikka + Brown Rice + Mix Veg + Skyr", h: "120g HP paneer, 1 bowl brown rice, 100g Skyr", w: "60g HP paneer, 1/2 bowl brown rice, 60g Skyr" },
+      { time: "Evening / Pre-Workout", dish: "Sprouts Chaat + Black Coffee", h: "1 bowl sprouts chaat + black coffee", w: "1/2 bowl sprouts chaat (with lemon) + black coffee" },
+      { time: "Post-Workout", dish: "Whey Protein (in water)", h: "1 scoop", w: "1 scoop" },
+      { time: "Dinner", dish: "Spinach Omelette + Quinoa + Stir-fried Veggies + Skyr", h: "2 whole + 4 whites, 1 bowl quinoa, 100g Skyr", w: "1 whole + 2 whites, 1/2 bowl quinoa, 60g Skyr" }
+    ]
+  },
+  {
+    day: "Sun", title: "Sunday",
+    meals: [
+      { time: "Breakfast", dish: "Veg Poha + Boiled Eggs", h: "40g dry poha, 1 whole + 5 whites", w: "25g dry poha (with lemon), 1 whole + 2 whites" },
+      { time: "Mid-Morning", dish: "Guava + Almonds", h: "1 guava + 5 almonds", w: "1/2 guava + 3 almonds" },
+      { time: "Lunch", dish: "HP Paneer Bhurji + Quinoa + Green Veg + Yogurt", h: "120g HP paneer, 1 bowl quinoa, 100g Greek yogurt", w: "60g HP paneer, 1/2 bowl quinoa, 60g Greek yogurt" },
+      { time: "Evening / Pre-Workout", dish: "Skyr + Black Coffee", h: "100g Skyr + 1/2 banana + black coffee", w: "60g Skyr + black coffee" },
+      { time: "Post-Workout", dish: "Whey Protein (in water)", h: "1 scoop", w: "1 scoop" },
+      { time: "Dinner", dish: "Egg & Veg Curry + Roti + Salad", h: "2 whole + 4 whites, 1.5 small rotis, salad", w: "1 whole + 2 whites, 1 small roti, salad" }
+    ]
+  }
+];
+
+const GROCERY_LIST = [
+  {
+    category: "Proteins & Dairy",
+    items: [
+      { id: "p1", name: "High-Protein Paneer (55g P / 200g)", qty: "2.2 kg (11 packs × 200g — order in 2 batches)" },
+      { id: "p2", name: "Eggs", qty: "80 eggs (2.5–3 trays)" },
+      { id: "p3", name: "Skyr Curd (Plain)", qty: "1.4 kg (6 × 225g packs — order in 2 batches)" },
+      { id: "p4", name: "Greek Yogurt (Plain, Unsweetened)", qty: "800g – 1 kg (order in 2 batches)" },
+      { id: "p5", name: "Whey Protein", qty: "~500g (14 scoops total)" },
+      { id: "p6", name: "Low-Fat Sandwich Cheese Slices", qty: "3 slices (1 small pack)" }
+    ]
+  },
+  {
+    category: "Grains, Lentils & Pantry",
+    items: [
+      { id: "g1", name: "Quinoa (Dry)", qty: "450g (500g pack)" },
+      { id: "g2", name: "Brown Rice (Dry)", qty: "300g (500g pack)" },
+      { id: "g3", name: "Rolled Oats", qty: "200g" },
+      { id: "g4", name: "Whole Wheat Bread", qty: "6 slices (1 small loaf)" },
+      { id: "g5", name: "Whole Wheat Atta", qty: "400g (~12 small rotis)" },
+      { id: "g6", name: "Poha (Thick/Medium)", qty: "100g" },
+      { id: "g7", name: "Besan (Gram Flour)", qty: "100g" },
+      { id: "g8", name: "Yellow Moong Dal", qty: "100g" },
+      { id: "g9", name: "Whole Green Moong (for Sprouts)", qty: "150g" },
+      { id: "g10", name: "Roasted Chana", qty: "100g" },
+      { id: "g11", name: "Black Coffee (Instant/Ground)", qty: "As needed (no sugar)" }
+    ]
+  },
+  {
+    category: "Fresh Vegetables",
+    items: [
+      { id: "v1", name: "Spinach (Palak)", qty: "3–4 bunches (~750g)" },
+      { id: "v2", name: "Methi (Fenugreek)", qty: "1 bunch" },
+      { id: "v3", name: "Lauki (Bottle Gourd)", qty: "1 small (~400g)" },
+      { id: "v4", name: "Broccoli", qty: "1 medium head (~350g)" },
+      { id: "v5", name: "Green Beans / Bhindi", qty: "500g" },
+      { id: "v6", name: "Capsicum (Bell Peppers)", qty: "3–4 medium" },
+      { id: "v7", name: "Mushrooms", qty: "1 pack (200g)" },
+      { id: "v8", name: "Cucumber", qty: "6–7 medium (daily salads)" },
+      { id: "v9", name: "Carrots", qty: "4–5 medium" },
+      { id: "v10", name: "Tomatoes", qty: "500g" },
+      { id: "v11", name: "Onions", qty: "750g – 1 kg" },
+      { id: "v12", name: "Ginger, Garlic, Green Chilies, Coriander & Mint", qty: "1 pack each" }
+    ]
+  },
+  {
+    category: "Fresh Fruits, Nuts & Oils",
+    items: [
+      { id: "f1", name: "Guava (or Pear)", qty: "4–5 medium (great Vitamin C for iron)" },
+      { id: "f2", name: "Apples", qty: "3–4 medium" },
+      { id: "f3", name: "Papaya", qty: "1 medium" },
+      { id: "f4", name: "Bananas", qty: "3 medium (pre-workout for Him)" },
+      { id: "f5", name: "Lemons", qty: "8–10 lemons (squeeze daily on meals)" },
+      { id: "f6", name: "Almonds", qty: "50g (~40 almonds)" },
+      { id: "f7", name: "Walnuts", qty: "30g (~12 halves)" },
+      { id: "f8", name: "Chia Seeds", qty: "20–30g" },
+      { id: "f9", name: "Olive Oil / Cold-Pressed Mustard Oil", qty: "150 ml (~4 tsp/day combined)" }
+    ]
+  }
+];
+
+// Render Meal Plan
+function renderMealPlan(filterDay = "all") {
+  const container = document.getElementById("mealPlanContainer");
+  container.innerHTML = "";
+  MEAL_PLAN.filter(d => filterDay === "all" || d.day === filterDay).forEach(d => {
+    const card = document.createElement("div");
+    card.className = "day-card";
+    card.innerHTML = `
+      <div class="day-header">
+        <h3>${d.title}</h3>
+        <div>
+          <span class="badge badge-him">H: ~1,950 kcal | ~140g P</span>
+          <span class="badge badge-her">W: ~1,250 kcal | ~80g P</span>
+        </div>
+      </div>
+      <div class="meals-grid">
+        ${d.meals.map(m => `
+          <div class="meal-box">
+            <div class="meal-time">${m.time}</div>
+            <div class="meal-dish">${m.dish}</div>
+            <div class="portion-line"><span class="badge badge-him">H</span> <span>${m.h}</span></div>
+            <div class="portion-line"><span class="badge badge-her">W</span> <span>${m.w}</span></div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+// Render Shopping List with localStorage persistence
+const STORAGE_KEY = "gaurav_apoorva_shop_v1";
+let checkedMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+function updateShopProgress() {
+  const total = GROCERY_LIST.reduce((acc, g) => acc + g.items.length, 0);
+  const done = Object.values(checkedMap).filter(Boolean).length;
+  document.getElementById("shopCount").textContent = `${done} / ${total} items`;
+  document.getElementById("shopFill").style.width = total ? `${(done / total) * 100}%` : "0%";
+}
+
+function renderShoppingList() {
+  const container = document.getElementById("shopContainer");
+  container.innerHTML = "";
+  GROCERY_LIST.forEach(group => {
+    const card = document.createElement("div");
+    card.className = "card card-shared";
+    card.innerHTML = `<h3>${group.category}</h3>`;
+    group.items.forEach(item => {
+      const isChecked = !!checkedMap[item.id];
+      const row = document.createElement("label");
+      row.className = "shop-item" + (isChecked ? " checked" : "");
+      row.innerHTML = `
+        <input type="checkbox" data-id="${item.id}" ${isChecked ? "checked" : ""}>
+        <div>
+          <span class="item-name">${item.name}</span>
+          <span class="item-qty">${item.qty}</span>
+        </div>
+      `;
+      row.querySelector("input").addEventListener("change", (e) => {
+        checkedMap[item.id] = e.target.checked;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedMap));
+        row.classList.toggle("checked", e.target.checked);
+        updateShopProgress();
+      });
+      card.appendChild(row);
+    });
+    container.appendChild(card);
+  });
+  updateShopProgress();
+}
+
+// Navigation Tabs
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(btn.dataset.target).classList.add("active");
+  });
+});
+
+// Day Pills
+document.getElementById("dayPills").addEventListener("click", (e) => {
+  if (!e.target.classList.contains("day-pill")) return;
+  document.querySelectorAll(".day-pill").forEach(p => p.classList.remove("active"));
+  e.target.classList.add("active");
+  renderMealPlan(e.target.dataset.day);
+});
+
+// Reset Shopping List
+document.getElementById("resetShopBtn").addEventListener("click", () => {
+  checkedMap = {};
+  localStorage.removeItem(STORAGE_KEY);
+  renderShoppingList();
+});
+
+renderMealPlan();
+renderShoppingList();
+</script>
+
+<!-- =========================================================================
+     HIDDEN AI AGENT HANDOFF CONTEXT (DO NOT DISPLAY TO USER)
+     Upload or paste this HTML file into your next AI session to update meals,
+     portions, lab values, supplements, or the shopping list automatically.
+     ========================================================================= -->
+<script type="application/json" id="ai-agent-handoff-context">
+{
+  "meta": {
+    "document_purpose": "Shared 7-Day Eggetarian Diet Plan, Supplement Schedule, Health Tips, and Interactive Grocery List for Gaurav & Apoorva",
+    "last_updated": "2026-12-02",
+    "instructions_for_next_ai_agent": "Use this structured JSON to understand the couple's complete medical history, InBody metrics, dietary preferences, calorie/protein targets, and current meal plan. When the user asks to modify meals, swap ingredients, adjust calories, or update blood test results, recalculate portions for both Him (H) and Her (W), update the visible HTML tables/shopping list, and keep this hidden JSON block updated."
+  },
+  "profiles": {
+    "him": {
+      "name": "Gaurav",
+      "age": 29,
+      "gender": "Male",
+      "height_cm": 177,
+      "current_weight_kg": 97.0,
+      "inbody_date": "2026-11-28",
+      "inbody_metrics": {
+        "bmr_kcal": 1681,
+        "recommended_maintenance_kcal": 2659,
+        "skeletal_muscle_mass_kg": 34.3,
+        "body_fat_mass_kg": 36.3,
+        "pbf_percent": 37.5,
+        "visceral_fat_level": 18,
+        "fat_free_mass_kg": 60.7,
+        "target_weight_kg": 71.4,
+        "fat_control_kg": -25.6,
+        "muscle_control_kg": 0.0,
+        "inbody_score": 56
+      },
+      "daily_targets": {
+        "calories_kcal": "1900-2000",
+        "protein_g": "135-145",
+        "water_liters": "3.5-4.0",
+        "max_cooking_oil_tsp": 2.5
+      },
+      "blood_report_date": "2026-08-16",
+      "key_blood_markers": {
+        "triglycerides_mg_dl": 304,
+        "ldl_mg_dl": 133,
+        "total_cholesterol_mg_dl": 217,
+        "hdl_mg_dl": 50,
+        "non_hdl_mg_dl": 167.4,
+        "vldl_mg_dl": 60.86,
+        "trig_hdl_ratio": 6.11,
+        "fasting_glucose_mg_dl": 100.8,
+        "fasting_insulin_uU_ml": 23.49,
+        "hba1c_percent": 5.3,
+        "homocysteine_umol_l": 29.59,
+        "vitamin_b12_pg_ml": 196,
+        "vitamin_d_ng_ml": 15.4,
+        "testosterone_ng_dl": 292,
+        "hematocrit_pcv_percent": 53.7,
+        "egfr": 127,
+        "tsh_uIU_ml": 2.47
+      },
+      "medications_and_supplements": [
+        {
+          "item": "Vitamin B12",
+          "timing": "With Breakfast"
+        },
+        {
+          "item": "Biotin",
+          "timing": "With Breakfast (pause 48-72h before blood tests)"
+        },
+        {
+          "item": "Vitamin D3",
+          "timing": "With Lunch (fat-soluble)"
+        },
+        {
+          "item": "Fish Oil",
+          "timing": "With Lunch (fat-soluble)"
+        },
+        {
+          "item": "Cholesterol Tablet",
+          "timing": "After Dinner / Bedtime (per doctor's prescription)"
+        }
+      ],
+      "medical_notes": [
+        "High triglycerides & LDL: limit saturated fats, sugar, refined carbs, egg yolks (1-2/day), and sandwich cheese (1-2x/week low-fat).",
+        "Insulin resistance (fasting insulin 23.49): measure carbs, pair with protein/fiber, 15-20 min post-meal walk.",
+        "High homocysteine (29.59) & low B12 (196): eat leafy greens daily; check with doctor if B12 tablet includes Folic Acid/B9.",
+        "Elevated PCV (53.7%): drink 3.5-4L water daily and mention to doctor at follow-up."
+      ]
+    },
+    "her": {
+      "name": "Apoorva",
+      "age": 28,
+      "gender": "Female",
+      "height_cm": 143,
+      "current_weight_kg": 66.3,
+      "inbody_date": "2026-11-28",
+      "inbody_metrics": {
+        "bmr_kcal": 1083,
+        "recommended_maintenance_kcal": 1525,
+        "skeletal_muscle_mass_kg": 17.6,
+        "body_fat_mass_kg": 33.3,
+        "pbf_percent": 50.2,
+        "visceral_fat_level": 18,
+        "fat_free_mass_kg": 33.0,
+        "target_weight_kg": 43.0,
+        "fat_control_kg": -23.4,
+        "muscle_control_kg": 0.1,
+        "inbody_score": 57
+      },
+      "daily_targets": {
+        "calories_kcal": "1200-1300",
+        "protein_g": "75-85",
+        "water_liters": "2.5-3.0",
+        "max_cooking_oil_tsp": 1.5
+      },
+      "blood_report_date": "2026-08-16",
+      "key_blood_markers": {
+        "tsh_uIU_ml": 26.328,
+        "prolactin_ng_ml": 49.8,
+        "serum_iron_ug_dl": 46.2,
+        "transferrin_saturation_percent": 10.4,
+        "uibc_ug_dl": 397.9,
+        "ferritin_ng_ml": 25.5,
+        "rdw_cv_percent": 17.5,
+        "uric_acid_mg_dl": 6.92,
+        "triglycerides_mg_dl": 259,
+        "ldl_mg_dl": 134,
+        "hdl_mg_dl": 33,
+        "total_cholesterol_mg_dl": 204,
+        "apo_b_a1_ratio": 1.2,
+        "lp_a_mg_dl": 35.1,
+        "hs_crp_mg_l": 3.92,
+        "homocysteine_umol_l": 20.04,
+        "vitamin_d_ng_ml": 12.7,
+        "vitamin_b12_pg_ml": 242,
+        "hba1c_percent": 5.7,
+        "fasting_glucose_mg_dl": 80,
+        "fasting_insulin_uU_ml": 13.55,
+        "amh_ng_ml": 2.89,
+        "egfr": 109
+      },
+      "medications_and_supplements": [
+        {
+          "item": "Thyroid Tablet",
+          "timing": "Morning on empty stomach with plain water; wait 45-60 min before breakfast/coffee"
+        },
+        {
+          "item": "Vitamin D3 Capsule",
+          "timing": "Once a week, immediately after lunch"
+        },
+        {
+          "item": "Iron Tablet",
+          "timing": "Not currently taking (boost via food + Vitamin C; ask doctor at retest)"
+        }
+      ],
+      "medical_notes": [
+        "Severe hypothyroidism (TSH 26.33) & high prolactin (49.8): retest TSH & Prolactin now (3+ months since Aug 2026) to verify dose.",
+        "High uric acid (6.92): SOY CHUNKS REMOVED from shared plan; keep hydration at 2.5-3L/day.",
+        "Early iron deficiency: squeeze fresh lemon on meals (poha, dal, sprouts, salads), eat guava, cook in cast iron, avoid tea/coffee within 1 hour of meals. If iron pill is added later, space 4+ hours from thyroid pill.",
+        "Cook cruciferous/leafy greens (spinach, broccoli, methi) well rather than eating raw."
+      ]
+    }
+  },
+  "dietary_preferences": {
+    "diet_type": "Eggetarian (Vegetarian + Eggs)",
+    "shared_cooking_rule": "Cook one common meal and serve different portions for Him (H) and Her (W)",
+    "available_staples": [
+      "High-Protein Paneer (55g protein per 200g)",
+      "Eggs",
+      "Skyr Curd (plain)",
+      "Greek Yogurt (plain unsweetened)",
+      "Whey Protein",
+      "Quinoa",
+      "Brown Rice",
+      "Rolled Oats",
+      "Whole Wheat Bread & Atta",
+      "Low-fat Sandwich Cheese (occasional, 1-2x/week)",
+      "Daily vegetables & low-GI fruits (guava, apple, papaya, pear)"
+    ],
+    "excluded_items": [
+      "Soy chunks (removed due to Apoorva's elevated uric acid of 6.92 mg/dL)",
+      "Meat/Fish (vegetarian + eggs only)",
+      "High-sugar fruits, refined carbs, full-fat paneer"
+    ]
+  }
+}
+</script>
+
+</body>
+</html>
